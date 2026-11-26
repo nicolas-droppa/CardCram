@@ -1,3 +1,7 @@
+import { QuizView } from '@/components/quiz/QuizView';
+
 export const QuizPanel = () => (
-    <div className="flex h-full items-center justify-center bg-surface text-sm text-muted">Quiz</div>
+    <div className="h-full bg-surface">
+        <QuizView />
+    </div>
 );

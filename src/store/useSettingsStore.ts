@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { SerializedDockview } from 'dockview-react';
 import { THEMES, type Theme, type ThemeId } from '@/theme';
+import { DEFAULT_TIME_LIMIT_SEC, RUN_MODE, type RunMode } from '@/constants/run';
 
 /** Light theme if the system prefers it, otherwise dark. */
 const detectTheme = (): ThemeId =>
@@ -23,6 +24,14 @@ interface SettingsState {
     excludedTopics: string[];
     toggleTopic: (key: string) => void;
     setExcludedTopics: (keys: string[]) => void;
+
+    /** Settings for the next run. */
+    mode: RunMode;
+    setMode: (mode: RunMode) => void;
+    timerEnabled: boolean;
+    setTimerEnabled: (timerEnabled: boolean) => void;
+    timeLimitSec: number;
+    setTimeLimitSec: (timeLimitSec: number) => void;
 }
 
 export const useSettingsStore = create<SettingsState>()(
@@ -42,6 +51,13 @@ export const useSettingsStore = create<SettingsState>()(
                         : [...state.excludedTopics, key],
                 })),
             setExcludedTopics: (excludedTopics) => set({ excludedTopics }),
+
+            mode: RUN_MODE.PRACTICE,
+            setMode: (mode) => set({ mode }),
+            timerEnabled: false,
+            setTimerEnabled: (timerEnabled) => set({ timerEnabled }),
+            timeLimitSec: DEFAULT_TIME_LIMIT_SEC,
+            setTimeLimitSec: (timeLimitSec) => set({ timeLimitSec }),
         }),
         {
             name: 'cardcram-settings',
@@ -50,6 +66,9 @@ export const useSettingsStore = create<SettingsState>()(
                 themeId: state.themeId,
                 workspaceLayout: state.workspaceLayout,
                 excludedTopics: state.excludedTopics,
+                mode: state.mode,
+                timerEnabled: state.timerEnabled,
+                timeLimitSec: state.timeLimitSec,
             }),
         }
     )

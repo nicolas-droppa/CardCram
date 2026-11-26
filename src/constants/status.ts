@@ -1,10 +1,11 @@
 /**
- * State of a question in the current run.
+ * State of a question in the current run (practice round or exam).
  */
 export const QUESTION_STATUS = {
     PENDING: 'pending',
     CORRECT: 'correct',
-    RETRY: 'retry',
+    /** Wrong on the first pick (practice: asked again at the end of the round). */
+    WRONG: 'wrong',
     SKIPPED: 'skipped',
 } as const;
 
@@ -14,6 +15,6 @@ export type QuestionStatus = (typeof QUESTION_STATUS)[keyof typeof QUESTION_STAT
 export const STATUS_STYLE: Record<QuestionStatus, { dot: string; label: string }> = {
     pending: { dot: 'bg-subtle/50', label: 'Not yet' },
     correct: { dot: 'bg-correct', label: 'Correct' },
-    retry: { dot: 'bg-wrong', label: 'To retry' },
+    wrong: { dot: 'bg-wrong', label: 'Wrong' },
     skipped: { dot: 'bg-warning', label: 'Skipped' },
 };
