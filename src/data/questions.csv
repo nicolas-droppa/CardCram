@@ -1,0 +1,53 @@
+Časová pečiatka,Otázka,Odpovede,Správna odpoveď,Téma
+,,,,
+,,,,
+,,,,
+24.11.2026 17:18:40,Aký je hlavný rozdiel medzi agentic a chat-based AI asistentmi?,"A) Schopnosť generovať komplexnejší zdrojový kód;
+B) Schopnosť poskytovať presnejšie odpovede na základe promptu;
+C) Schopnosť samostatne používať nástroje a vykonávať akcie;
+D) Schopnosť analyzovať a vysvetľovať existujúci kód;",C,12. AI-asistovaný vývoj software — 12. 11. 2026
+24.11.2026 17:37:52,Aký je hlavný účel mechanizmov označovaných ako „guardrails“ pri AI-asistovanom vývoji softvéru?,"A) Obmedziť rizikové činnosti AI agenta a zabezpečiť kontrolu jeho správania a výstupov;
+B) Zabezpečiť správnosť generovaného kódu automatickou kontrolou jeho syntaxe;
+C) Zefektívniť generovanie kódu minimalizovaním potreby ľudských zásahov;
+D) Nahradiť manuálne code review automatickým schvaľovaním zmien;",A,12. AI-asistovaný vývoj software — 12. 11. 2026
+,,,,
+24.11.2026 19:34:50,Aký je rozdiel medzi stubom a mockom?,"A) Stub vracia vopred pripravené odpovede, mock overuje, či a s akými argumentmi bola metóda zavolaná;
+B) Stub overuje volania metód, mock vracia vopred pripravené odpovede;
+C) Stub je skutočná zjednodušená implementácia, mock je prázdny objekt, ktorý sa nikdy nevolá;
+D) Medzi stubom a mockom nie je žiadny rozdiel;",A,"3. Test-driven development, unit testing — 8. 10. 2026"
+24.11.2026 20:11:07,Na čo slúži protokol MCP (Model Context Protocol)?,"A) Na jednotné pripojenie aplikácií s LLM k externým nástrojom a dátam;
+B) Na zrýchlenie trénovania jazykových modelov;
+C) Na komunikáciu agenta s iným agentom (Agent Card, úlohy so stavom);
+D) Na nahradenie jazykového modelu deterministickým kódom;",A,"8. Orchestrácia AI agentov, MCP — 29. 10. 2026"
+24.11.2026 20:48:53,Čo v Prologu spôsobí zacyklenie a nekonečnú rekurziu (pretečenie zásobníka)?,"A) Použitie ľavej rekurzie, keď pravidlo volá samo seba ako prvý podcieľ zľava.;
+B) Použitie pravej rekurzie, keď sa pravidlo volá až na konci.;
+C) Pridanie operátora rezu (!) do tela pravidla.;
+D) Prítomnosť viac ako jedného faktu v báze znalostí.;",A,6. Logické programovanie — 22. 10. 2026
+24.11.2026 20:56:09,Čo znamená kategória determinizmu „det“ v jazyku Mercury?,"A) Predikát má presne 1 riešenie a nikdy nezlyhá;
+B) Predikát má 0 alebo 1 riešenie;
+C) Predikát má najmenej 1 riešenie, ale môže ich mať viac;
+D) Predikát má 0 až ľubovoľný počet riešení s použitím backtrackingu;",A,6. Logické programovanie — 22. 10. 2026
+24.11.2026 21:00:53,"Testovacia trieda v JUnit 5 obsahuje metódu s anotáciou @BeforeEach, dve metódy s anotáciou @Test a jednu metódu s anotáciou @ParameterizedTest, ktorá má v @CsvSource 3 riadky vstupov. Koľkokrát sa pri spustení celej triedy zavolá metóda s @BeforeEach?","A) 5;
+B) 3;
+C) 2;
+D) 1;",A,"3. Test-driven development, unit testing — 8. 10. 2026"
+24.11.2026 21:56:01,Ktorá z nasledujúcich inštrukcií v Dockerfile nevytvorí novú vrstvu image,"A) CMD [""python"", ""app.py""];
+B) COPY requirements.txt .;
+C) RUN pip install -r requirements.txt;
+D) COPY . .;",A,1. Kontajnerizácia aplikácii — 1. 10. 2026
+24.11.2026 21:56:39,"Ktorý mechanizmus linuxového jadra obmedzuje, koľko CPU a pamäte môže kontajner najviac použiť?","A) cgroups;
+B) namespaces;
+C) overlayfs (union filesystem);
+D) hypervisor;",A,1. Kontajnerizácia aplikácii — 1. 10. 2026
+25.11.2026 1:01:58,Čo znamená skratka ReAct a čo platí o počte krokov v slučke ReAct?,"A) Retrieval + Action, počet krokov je vždy pevne daný vopred v kóde;
+B) Reasoning + Acting, počet krokov nie je vopred daný, rozhoduje o ňom model;
+C) Reasoning + Acting, počet krokov je vždy presne tri: Thought, Action, Observation;
+D) Response + Accuracy, počet krokov určuje používateľ pri každom dotaze;",B,"8. Orchestrácia AI agentov, MCP — 29. 10. 2026"
+25.11.2026 8:55:21,Aká je hlavná výhoda použitia Multi-Stage buildov v Dockerfile?,"A) Paralelné spúšťanie všetkých inštrukcií RUN pre zrýchlenie buildu;
+B) Do finálneho image sa prenesú len potrebné artefakty, čo výrazne zmenší jeho veľkosť;
+C) Automatické presmerovanie sieťového rozhrania 0.0.0.0 na localhost;
+D) Možnosť spustiť viacero kontajnerov pomocou jedného príkazu docker run;",B,1. Kontajnerizácia aplikácii — 1. 10. 2026
+26.11.2026 11:44:17,"Prevod 100 € z účtu A na účet B začne, systém odpíše 100 € z účtu A, ale pred pripísaním na účet B spadne aplikácia. Po reštarte má účet A o 100 € menej a účet B nedostal nič. Ktorá vlastnosť ACID bola porušená?","A) Atomicity (Atomicita);
+B) Consistency (Konzistencia);
+C) Isolation (Izolácia);
+D) Durability (Trvácnosť);",A,15. Typy databázových systémov — 26. 11. 2026
