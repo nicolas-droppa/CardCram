@@ -1,0 +1,52 @@
+/*
+ * Maps dockview's CSS variables to the app theme (--cc-* from themeSync.ts).
+ */
+.cc-dock [class*='dockview-theme-'] {
+    --dv-background-color: var(--cc-canvas);
+    --dv-group-view-background-color: var(--cc-surface);
+    --dv-tabs-and-actions-container-background-color: var(--cc-canvas);
+    --dv-tabs-and-actions-container-font-size: 12px;
+    --dv-tabs-and-actions-container-height: 34px;
+
+    --dv-activegroup-visiblepanel-tab-background-color: var(--cc-surface);
+    --dv-activegroup-hiddenpanel-tab-background-color: var(--cc-canvas);
+    --dv-inactivegroup-visiblepanel-tab-background-color: var(--cc-surface);
+    --dv-inactivegroup-hiddenpanel-tab-background-color: var(--cc-canvas);
+
+    --dv-activegroup-visiblepanel-tab-color: var(--cc-fg);
+    --dv-activegroup-hiddenpanel-tab-color: var(--cc-muted);
+    --dv-inactivegroup-visiblepanel-tab-color: var(--cc-muted);
+    --dv-inactivegroup-hiddenpanel-tab-color: var(--cc-subtle);
+
+    --dv-tab-divider-color: transparent;
+    --dv-separator-border: var(--cc-border);
+    --dv-paneview-header-border-color: var(--cc-border);
+
+    --dv-active-sash-color: var(--cc-accent);
+    --dv-paneview-active-outline-color: var(--cc-accent);
+    --dv-drag-over-background-color: color-mix(in srgb, var(--cc-accent) 20%, transparent);
+}
+
+.cc-dock .dv-tabs-and-actions-container {
+    border-bottom: 1px solid var(--cc-border);
+}
+
+.cc-dock .dv-tab.dv-active-tab {
+    position: relative;
+}
+
+/* Accent line on the active tab of the focused group */
+.cc-dock .dv-groupview.dv-active-group > .dv-tabs-and-actions-container .dv-tab.dv-active-tab {
+    box-shadow: inset 0 2px 0 var(--cc-accent);
+}
+
+/* Active tab blends into its panel */
+.cc-dock .dv-tab.dv-active-tab::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1px;
+    background: var(--cc-surface);
+}
