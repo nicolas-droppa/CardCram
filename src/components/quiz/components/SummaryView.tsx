@@ -1,5 +1,6 @@
 import { Button } from '@/components/ui/Button';
 import { useQuizStore, type RunSummary } from '@/store/useQuizStore';
+import { useWorkspaceStore } from '@/store/useWorkspaceStore';
 import { formatDuration } from '@/utils/time';
 
 const Stat = ({ label, value }: { label: string; value: string }) => (
@@ -15,6 +16,7 @@ const Stat = ({ label, value }: { label: string; value: string }) => (
 export const SummaryView = ({ summary }: { summary: RunSummary }) => {
     const startNew = useQuizStore((s) => s.startNew);
     const dismissSummary = useQuizStore((s) => s.dismissSummary);
+    const focusHistory = useWorkspaceStore((s) => s.focusHistory);
     const percent = summary.total > 0 ? Math.round((summary.correct / summary.total) * 100) : 0;
     const isExam = summary.mode === 'exam';
 
@@ -37,15 +39,19 @@ export const SummaryView = ({ summary }: { summary: RunSummary }) => {
             <dl className="flex gap-10">
                 <Stat label="Time" value={formatDuration(summary.durationMs)} />
                 {summary.rounds !== null && <Stat label="Rounds" value={String(summary.rounds)} />}
+                {isExam && <Stat label="History" value="Saved" />}
             </dl>
-
-            {isExam && <p className="text-xs text-subtle">Saved to history.</p>}
 
             <div className="flex gap-2">
                 <Button variant="primary" size="md" onClick={startNew}>
                     Go again
                 </Button>
-                <Button size="md" onClick={dismissSummary}>
+                {isExam && summary.resultId && (
+                    <Button size="md" onClick={() => focusHistory(summary.resultId!)}>
+                        Review answers
+                    </Button>
+                )}
+                <Button size="md" variant="ghost" onClick={dismissSummary}>
                     Done
                 </Button>
             </div>

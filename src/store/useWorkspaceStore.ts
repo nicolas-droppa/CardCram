@@ -8,14 +8,19 @@ interface WorkspaceState {
     dockApi: DockviewApi | null;
     /** Panel shown on phones. */
     mobilePanel: PanelId;
+    /** Exam result to open in the History panel. */
+    historyFocusId: string | null;
     setDockApi: (dockApi: DockviewApi | null) => void;
     showPanel: (id: PanelId) => void;
+    /** Shows the History panel with the given result opened. */
+    focusHistory: (resultId: string) => void;
     resetLayout: () => void;
 }
 
 export const useWorkspaceStore = create<WorkspaceState>()((set, get) => ({
     dockApi: null,
     mobilePanel: PANELS[0].id,
+    historyFocusId: null,
 
     setDockApi: (dockApi) => set({ dockApi }),
 
@@ -26,6 +31,11 @@ export const useWorkspaceStore = create<WorkspaceState>()((set, get) => ({
         const { dockApi } = get();
         if (dockApi) revealPanel(dockApi, id);
         else set({ mobilePanel: id });
+    },
+
+    focusHistory: (resultId) => {
+        set({ historyFocusId: resultId });
+        get().showPanel('history');
     },
 
     /**

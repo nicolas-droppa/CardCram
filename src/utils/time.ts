@@ -11,3 +11,16 @@ export const formatDuration = (ms: number): string => {
 
     return hours > 0 ? `${hours}:${String(minutes).padStart(2, '0')}:${ss}` : `${minutes}:${ss}`;
 };
+
+const DATE_TIME = new Intl.DateTimeFormat('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    hour: '2-digit',
+    minute: '2-digit',
+});
+
+/**
+ * Date and time of a run: "26 Nov, 21:30".
+ * @param timestamp - Milliseconds since epoch.
+ */
+export const formatDateTime = (timestamp: number): string => DATE_TIME.format(timestamp);

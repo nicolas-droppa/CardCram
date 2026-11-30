@@ -49,6 +49,7 @@ interface QuizState {
     pause: () => void;
     resume: () => void;
     dismissSummary: () => void;
+    clearHistory: () => void;
     /** After loading from localStorage: drop runs with removed questions, skip time while the app was closed. */
     sanitize: () => void;
 }
@@ -212,6 +213,8 @@ export const useQuizStore = create<QuizState>()(
                 },
 
                 dismissSummary: () => set({ summary: null }),
+
+                clearHistory: () => set({ history: [] }),
 
                 sanitize: () => {
                     const { run, totalWatch, questionWatch } = get();
