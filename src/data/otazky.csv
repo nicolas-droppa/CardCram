@@ -1,0 +1,373 @@
+﻿Časová pečiatka,Otázka,Možnosti,Správna odpoveď,Téma
+25.11.2026 8:55:21,Aká je hlavná výhoda použitia Multi-Stage buildov v Dockerfile?,"A) Paralelné spúšťanie všetkých inštrukcií RUN pre zrýchlenie buildu;
+B) Do finálneho image sa prenesú len potrebné artefakty, čo výrazne zmenší jeho veľkosť;
+C) Automatické presmerovanie sieťového rozhrania 0.0.0.0 na localhost;
+D) Možnosť spustiť viacero kontajnerov pomocou jedného príkazu docker run;",B,1. Kontajnerizácia aplikácii — 1. 10. 2026
+,Ktoré z nasledujúcich tvrdení presne popisuje správanie podmienky condition: service_healthy pri sekcii depends_on v Docker Compose?,"A) Zabezpečí, že závislá služba sa spustí až vtedy, keď kontajner nadradenej služby úspešne prejde svojím healthcheckom a je v stave healthy;
+B) Automaticky reštartuje závislú službu zakaždým, keď nadradená služba zlyhá v healthchecku;
+C) Umožňuje spustenie oboch kontajnerov naraz, ale blokuje sieťovú komunikáciu, kým nie je nadradená služba v stave healthy;
+D) Zmení stav nadradeného kontajnera na healthy hneď po tom, ako sa otvorí jeho primárny sieťový port;",A,1. Kontajnerizácia aplikácii — 1. 10. 2026
+24.11.2026 21:56:39,"Ktorý mechanizmus linuxového jadra obmedzuje, koľko CPU a pamäte môže kontajner najviac použiť?","A) cgroups;
+B) namespaces;
+C) overlayfs (union filesystem);
+D) hypervisor;",A,1. Kontajnerizácia aplikácii — 1. 10. 2026
+24.11.2026 21:56:01,Ktorá z nasledujúcich inštrukcií v Dockerfile nevytvorí novú vrstvu image?,"A) CMD [""python"", ""app.py""];
+B) COPY requirements.txt .;
+C) RUN pip install -r requirements.txt;
+D) COPY . .;",A,1. Kontajnerizácia aplikácii — 1. 10. 2026
+,Ktoré tvrdenie správne opisuje typické správanie Spring MVC a Spring WebFlux z hľadiska blocking (blokujúceho) a non-blocking (neblokujúceho) I/O?,"A) Spring MVC je blocking (blokujúce) a Spring WebFlux je non-blocking (neblokujúce);
+B) Spring MVC je non-blocking (neblokujúce) a Spring WebFlux je blocking (blokujúce);
+C) Spring MVC aj Spring WebFlux sú blocking (blokujúce);
+D) Spring MVC aj Spring WebFlux sú non-blocking (neblokujúce);",A,2. Spring MVC a Spring WebFlux — 1. 10. 2026
+,Ktoré reaktívne typy sa bežne používajú v Spring WebFlux na reprezentáciu asynchrónnych dát?,"A) Object<> a List<>;
+B) Mono<> a Flux<>;
+C) Future<> a Promise<>;
+D) Stream<> a Collection<>;
+E) Response<> a Request<>;",B,2. Spring MVC a Spring WebFlux — 1. 10. 2026
+,"Čo sa môže stať, ak je v Spring MVC obsadený celý thread pool blokujúcimi požiadavkami?","A) Tomcat automaticky zväčší thread pool nad nastavený maximálny limit;
+B) Spring MVC presunie čakajúce požiadavky do event loop a spracuje ich neblokujúco;
+C) Nové požiadavky musia čakať, kým sa neuvoľní niektoré pracovné vlákno;
+D) Každá nová požiadavka dostane vlastné vlákno mimo thread pool;",C,2. Spring MVC a Spring WebFlux — 1. 10. 2026
+,"V Tomcate sa zvýši maximálny počet pracovných vlákien z 20 na 200, pričom endpointy stále volajú blokujúcu službu. Ktoré tvrdenie je správne?","A) Súbežnosť sa zvýši a vlákna sa počas čakania uvoľňujú, takže blokujúce spracovanie sa zmení na neblokujúce;
+B) Súbežnosť sa zvýši, ale pracovné vlákna zostávajú počas blokujúceho čakania obsadené;
+C) Zvýšenie počtu vlákien zabezpečí, že každá blokujúca požiadavka sa dokončí rýchlejšie;
+D) Súbežnosť sa zvýši, ale DispatcherServlet bude požiadavky spracovávať postupne jednu po druhej;",B,2. Spring MVC a Spring WebFlux — 1. 10. 2026
+,Čo je úlohou fázy Assert v štruktúre unit testu AAA?,"A) Overiť, či výsledok zodpovedá očakávaniu;
+B) Pripraviť vstupné dáta a testovaný objekt;
+C) Zavolať testovanú funkcionalitu;
+D) Vypočítať percento pokrytia kódu;",A,"3. Test-driven development, unit testing — 8. 10. 2026"
+24.11.2026 19:34:50,Aký je rozdiel medzi stubom a mockom?,"A) stub vracia vopred pripravené odpovede, mock overuje, či a s akými argumentmi bola metóda zavolaná;
+B) stub overuje volania metód, mock vracia vopred pripravené odpovede;
+C) stub je skutočná zjednodušená implementácia, mock je prázdny objekt, ktorý sa nikdy nevolá;
+D) medzi stubom a mockom nie je žiadny rozdiel;",A,"3. Test-driven development, unit testing — 8. 10. 2026"
+24.11.2026 21:00:53,"Testovacia trieda v JUnit 5 obsahuje metódu s anotáciou @BeforeEach, dve metódy s anotáciou @Test a jednu metódu s anotáciou @ParameterizedTest, ktorá má v @CsvSource 3 riadky vstupov. Koľkokrát sa pri spustení celej triedy zavolá metóda s @BeforeEach?","A) 5;
+B) 3;
+C) 2;
+D) 1;",A,"3. Test-driven development, unit testing — 8. 10. 2026"
+,Aké je správne poradie krokov v cykle Test-Driven Development (TDD)?,"A) Red - Green - Refactor;
+B) Green - Red - Refactor;
+C) Refactor - Green - Red;
+D) Red - Refactor - Green;",A,"3. Test-driven development, unit testing — 8. 10. 2026"
+,Čo je hlavným cieľom End-to-End (E2E) testovania?,"A) Testovanie izolovaných funkcií a tried priamo vývojármi v kóde;
+B) Overenie komunikácie a dátových tokov výhradne medzi dvoma samostatnými modulmi;
+C) Overenie funkčnosti celého systému a kompletného biznis procesu z pohľadu reálneho používateľa;
+D) Meranie maximálnej priepustnosti a výkonu databázy pod záťažou;",C,"4. Integračné testovanie, E2E testovanie — 8. 10. 2026"
+,Na čo sa primárne používa Cypress?,"A) na automatizované testovanie webových aplikácií;
+B) na tvorbu databáz;
+C) na úpravu obrázkov;
+D) na správu operačného systému;",A,"4. Integračné testovanie, E2E testovanie — 8. 10. 2026"
+,Prečo sú testy v Playwrighte menej „flaky“ ako v Seleniu?,"A) Playwright pred každou akciou automaticky čaká, kým je prvok pripravený;
+B) Playwright spúšťa testy len v Chrome;
+C) Playwright nepoužíva lokátory;
+D) Playwright spúšťa testy vždy len jeden po druhom;",A,"4. Integračné testovanie, E2E testovanie — 8. 10. 2026"
+,Ako Selenium WebDriver ovláda webový prehliadač?,"A) posiela príkazy ako HTTP požiadavky podľa W3C WebDriver protokolu driveru prehliadača (napr. chromedriver), ktorý ich vykoná v prehliadači;
+B) vloží do testovanej stránky JavaScript, ktorý simuluje kliknutia a písanie priamo v DOM;
+C) nahrá obrazovku a pomocou rozpoznávania obrazu klikne na správne miesto;
+D) pošle požiadavky priamo na backend aplikácie a prehliadač vôbec nepotrebuje;",A,"4. Integračné testovanie, E2E testovanie — 8. 10. 2026"
+,"Čo vráti nasledujúci výraz?
+[1, 2, 3, 4]
+.filter(x => x % 2 === 0)
+.map(x => x * 2);","A) [2, 4];
+B) [4, 8];
+C) [2, 6];
+D) [2, 4, 6, 8];",B,"5. Programovacie paradigmy, funkcionálne programovanie, deklaratívne programovanie — 22.10. 2026"
+,Čo najlepšie charakterizuje deklaratívny program?,"A) Opisuje, čo má platiť, a postup zvolí vykonávací systém;
+B) Opisuje presný postup krok za krokom, ako sa dopracovať k výsledku;
+C) Využíva výhradne cykly a meniteľné premenné;
+D) Je vždy zapísaný vo funkcionálnom jazyku;",A,"5. Programovacie paradigmy, funkcionálne programovanie, deklaratívne programovanie — 22.10. 2026"
+,Kto v imperatívnom programe určuje poradie vykonávania príkazov?,"A) vykonávací systém, napríklad optimalizátor databázy;
+B) odvodzovací mechanizmus pomocou backtrackingu;
+C) programátor pomocou sekvencie, vetvenia a cyklov;
+D) poradie príkazov v imperatívnom programe nie je dôležité;",C,"5. Programovacie paradigmy, funkcionálne programovanie, deklaratívne programovanie — 22.10. 2026"
+14.12.2026 19:40:26,"Prečo sú čisté funkcie vhodné na použitie memoizácie, teda ukladania výsledkov predchádzajúcich volaní do cache?","A) Pretože čisté funkcie vždy vykonávajú menej operácií než ostatné funkcie;
+B) Pretože čisté funkcie nikdy nevracajú rovnaký výsledok dvakrát;
+C) Pretože pri rovnakých vstupoch poskytujú rovnaký výsledok a nemajú vedľajšie efekty, ktoré by bolo potrebné opakovať;
+D) Pretože memoizácia automaticky zabezpečí, že všetky objekty budú nemenné;",C,"5. Programovacie paradigmy, funkcionálne programovanie, deklaratívne programovanie — 22.10. 2026"
+24.11.2026 20:56:09,Čo znamená kategória determinizmu „det“ v jazyku Mercury?,"A) Predikát má presne 1 riešenie a nikdy nezlyhá;
+B) Predikát má 0 alebo 1 riešenie;
+C) Predikát má najmenej 1 riešenie, ale môže ich mať viac;
+D) Predikát má 0 až ľubovoľný počet riešení s použitím backtrackingu;",A,6. Logické programovanie — 22. 10. 2026
+,Aká je úloha predikátu labeling pri riešení úloh pomocou CLP(FD) v SWI-Prologu?,"A) Vyhľadáva konkrétne hodnoty premenných, ktoré spĺňajú zadané obmedzenia, pričom môže využívať backtracking;
+B) Zabezpečuje automatické načítanie knižnice CLP(FD);
+C) Definuje domény premenných bez priradenia konkrétnych hodnôt;
+D) Odstraňuje všetky obmedzenia z premenných, aby bolo možné nájsť riešenie;",A,6. Logické programovanie — 22. 10. 2026
+24.11.2026 20:48:53,Čo v Prologu spôsobí zacyklenie a nekonečnú rekurziu (pretečenie zásobníka)?,"A) Použitie ľavej rekurzie, keď pravidlo volá samo seba ako prvý podcieľ zľava;
+B) Použitie pravej rekurzie, keď sa pravidlo volá až na konci;
+C) Pridanie operátora rezu (!) do tela pravidla;
+D) Prítomnosť viac ako jedného faktu v báze znalostí;",A,6. Logické programovanie — 22. 10. 2026
+,Prečo sa dá v LangChaine vymeniť poskytovateľ modelu zmenou jedného reťazca?,"A) Triedy poskytovateľov sú Adaptery na jedno spoločné rozhranie chat modelu;
+B) Všetci podporovaní poskytovatelia ponúkajú API kompatibilné s OpenAI, ktoré LangChain volá priamo;
+C) LangChain posiela všetky požiadavky cez jednu spoločnú LLM gateway, ktorá ich prepošle správnemu poskytovateľovi;
+D) init_chat_model pri prvom volaní stiahne špecifikáciu API poskytovateľa a podľa nej vygeneruje klienta;",A,7. Architektúra LLM agentických systémov — 29. 10. 2026
+,"Čo robí retrieval-augmented generation (RAG) pred tým, ako jazykový model vygeneruje odpoveď?","A) Vyhľadá relevantné úryvky z externých dokumentov a vloží ich do promptu;
+B) Dotrénuje model na nových dokumentoch;
+C) Skráti otázku tak, aby sa zmestila do kontextového okna;
+D) Overí odpoveď modelu proti vektorovej databáze až po jej vygenerovaní;",A,7. Architektúra LLM agentických systémov — 29. 10. 2026
+,Čo charakterizuje workflow vzor Evaluator-optimizer?,"A) Rozdeľuje úlohu medzi viacerých pracovníkov, ktorí pracujú súčasne;
+B) Vyberá vhodný nástroj podľa typu používateľskej požiadavky;
+C) Opakovane vyhodnocuje vytvorený výsledok a zlepšuje ho na základe spätnej väzby;
+D) Spája viacero promptov do jedného veľkého promptu;",C,7. Architektúra LLM agentických systémov — 29. 10. 2026
+,Akú úlohu má opis (`description`) nástroja?,"A) Pomáha jazykovému modelu rozhodnúť, kedy a na čo má nástroj použiť;
+B) Určuje maximálny počet volaní nástroja počas jednej konverzácie;
+C) Definuje dátové typy vstupných argumentov nástroja;
+D) Obsahuje výsledok, ktorý nástroj vráti po vykonaní;",A,7. Architektúra LLM agentických systémov — 29. 10. 2026
+,Čo je agent harness a aké sú jeho typické súčasti?,"A) Softvérová vrstva, ktorá riadi beh agenta okolo modelu; zahŕňa vykonávanie nástrojov, oprávnenia, guardrails, správu stavu a logovanie;
+B) Plánovací modul agenta, ktorého úlohou je rozdeliť cieľ na podúlohy a vybrať vhodné nástroje; zahŕňa tvorbu plánu a určovanie poradia krokov;
+C) Veľký jazykový model, ktorý tvorí jadro agenta; zahŕňa váhy modelu, tokenizer a neurónovú architektúru;
+D) Protokol na komunikáciu medzi agentmi; zahŕňa opis schopností cez Agent Card, výmenu správ a správu úloh (tasks);",A,"8. Orchestrácia AI agentov, MCP — 29. 10. 2026"
+24.11.2026 20:11:07,Na čo slúži protokol MCP (Model Context Protocol)?,"A) Na jednotné pripojenie aplikácií s LLM k externým nástrojom a dátam;
+B) Na zrýchlenie trénovania jazykových modelov;
+C) Na komunikáciu agenta s iným agentom (Agent Card, úlohy so stavom);
+D) Na nahradenie jazykového modelu deterministickým kódom;",A,"8. Orchestrácia AI agentov, MCP — 29. 10. 2026"
+25.11.2026 1:01:58,Čo znamená skratka ReAct a čo platí o počte krokov v slučke ReAct?,"A) Retrieval + Acting; počet krokov je vždy pevne daný vopred v kóde;
+B) Reasoning + Acting; počet krokov je vždy presne tri: Thought, Action, Observation;
+C) Response + Accuracy; počet krokov určuje používateľ pri každom dotaze;
+D) Reasoning + Acting; počet krokov nie je vopred daný, rozhoduje o ňom model;",D,"8. Orchestrácia AI agentov, MCP — 29. 10. 2026"
+,Ktoré tvrdenie o architektúre MCP je správne?,"A) Klient je aplikácia s LLM, ktorá spravuje hostov a súhlas používateľa;
+B) Model volá server priamo, host len zobrazuje výsledky;
+C) Server je konektor vnútri hosta, ktorý má spojenie 1:1 s klientom;
+D) Host je aplikácia s LLM, klient je jeho konektor s jedným spojením 1:1 s jedným serverom a server sprístupňuje nástroje, dáta a prompty;",D,"8. Orchestrácia AI agentov, MCP — 29. 10. 2026"
+,Čo je Service Mesh v mikroslužbovej architektúre?,"A) Infraštruktúrna vrstva na riadenie komunikácie medzi mikroslužbami;
+B) Databáza určená na spoločné ukladanie údajov všetkých mikroslužieb;
+C) Programovací jazyk používaný na vytváranie mikroslužieb;
+D) Nástroj, ktorý spája všetky mikroslužby do jednej monolitickej aplikácie;",A,"9. Microservices, Service Mesh, Monolit, Modulárny monolit — 5. 11. 2026"
+,Aký je rozdiel medzi Conwayovým zákonom a Reverse Conway Maneuver?,"A) Conwayov zákon opisuje vplyv architektúry na organizáciu tímov, zatiaľ čo Reverse Conway Maneuver znamená prispôsobenie architektúry existujúcej organizácii tímov;
+B) Conwayov zákon opisuje rozdelenie systému na moduly, zatiaľ čo Reverse Conway Maneuver opisuje ich spojenie do jednej aplikácie;
+C) Conwayov zákon opisuje vplyv organizácie tímov na architektúru, zatiaľ čo Reverse Conway Maneuver znamená prispôsobenie tímov požadovanej architektúre;
+D) Conwayov zákon opisuje spoluprácu tímov pri vývoji, zatiaľ čo Reverse Conway Maneuver znamená rozdelenie vývoja medzi nezávislé spoločnosti;",C,"9. Microservices, Service Mesh, Monolit, Modulárny monolit — 5. 11. 2026"
+,Ktorý z nasledujúcich problémov predstavuje najväčšie riziko pri zdieľaní kritických závislostí v monolitickej architektúre?,"A) Zvýšená náročnosť údržby a testovania jednotlivých modulov;
+B) Potreba koordinovať nasadzovanie zmien v celej aplikácii;
+C) Možnosť, že zlyhanie jednej časti systému spôsobí výpadok aj nesúvisiacich funkcionalít;
+D) Obmedzená možnosť nezávisle škálovať jednotlivé komponenty;",C,"9. Microservices, Service Mesh, Monolit, Modulárny monolit — 5. 11. 2026"
+,Čo je hlavnou myšlienkou vzoru CQRS?,"A) Oddeliť model, ktorý dáta mení, od modelu, ktorý dáta číta, aby sa každý dal optimalizovať samostatne;
+B) Spojiť zápis aj čítanie do jedného modelu, aby bol systém vždy okamžite konzistentný;
+C) Nahradiť relačnú databázu message brokerom, ktorý uchováva všetky dáta aplikácie;
+D) Zabezpečiť, aby každý príkaz vrátil aktualizované dáta, ktoré si klient zobrazí;",A,"10. Event-driven architektúra, Message Brokers — 5. 11. 2026"
+,"Čo sa stane v event-driven architektúre, keď je konzument udalosti (napríklad e-mailová služba) dočasne nedostupný?","A) Udalosť zostane uložená v brokeri a konzument ju spracuje po obnovení;
+B) Producent čaká na obnovenie konzumenta a až potom odpovie zákazníkovi;
+C) Broker udalosť zahodí, lebo ju konzument nepotvrdil (ack);
+D) Broker vráti udalosť producentovi, ktorý ju musí odoslať znova;",A,"10. Event-driven architektúra, Message Brokers — 5. 11. 2026"
+,Čo majú RabbitMQ a BullMQ spoločné?,"A) pracujú s frontou;
+B) ukladajú dáta do Redisu;
+C) sú napísané v jazyku Erlang;
+D) pamätajú si históriu;",A,"10. Event-driven architektúra, Message Brokers — 5. 11. 2026"
+,Ako Apache Kafka garantuje poradie správ pri ich spracovaní?,"A) Kafka garantuje poradie správ len v rámci jednej partície; kľúč správy určuje, do ktorej partície správa pôjde;
+B) Kafka garantuje globálne poradie všetkých správ v rámci celého clustera nezávisle od topicu;
+C) Poradie správ je garantované iba vtedy, keď sa nepoužívajú žiadne Consumer Groups;
+D) Kafka negarantuje žiadne poradie, o usporiadanie správ sa musí kompletne postarať aplikácia na strane konzumenta;",A,"10. Event-driven architektúra, Message Brokers — 5. 11. 2026"
+,"Ktorá stratégia modernizácie je vhodná, keď súčasný systém bráni potrebným obchodným alebo technickým zmenám a postupné vylepšenia by nezbavili systém jeho štrukturálnych obmedzení?","A) Retain;
+B) Refactoring;
+C) Rewriting;
+D) Retire;",C,11. Modernizácia legacy systémov — 12. 11. 2026
+,Ktorý prístup k migrácii nahrádza celý starý systém novým v rámci jedného naplánovaného prechodu?,"A) Big Bang;
+B) Strangler Fig Pattern;
+C) Incremental Refactoring;
+D) Phased Migration;",A,11. Modernizácia legacy systémov — 12. 11. 2026
+,Čo je základným princípom vzoru Strangler Fig?,"A) Nahradiť celý pôvodný systém naraz;
+B) Postupne nahrádzať funkcie pôvodného systému novými implementáciami;
+C) Ponechať všetky funkcie pôvodného systému a zmeniť iba jeho vzhľad;
+D) Zastaviť pôvodný systém na celé obdobie vývoja novej aplikácie;",B,11. Modernizácia legacy systémov — 12. 11. 2026
+,Akú úlohu má fasáda pri použití vzoru Strangler Fig?,"A) Ukladá záložné kópie databázy;
+B) Automaticky opravuje chyby v pôvodnom systéme;
+C) Nahrádza testovanie novej implementácie;
+D) Smeruje požiadavky do pôvodnej alebo novej implementácie;",D,11. Modernizácia legacy systémov — 12. 11. 2026
+24.11.2026 17:37:52,Aký je hlavný účel mechanizmov označovaných ako „guardrails“ pri AI-asistovanom vývoji softvéru?,"A) Obmedziť rizikové činnosti AI agenta a zabezpečiť kontrolu jeho správania a výstupov;
+B) Zabezpečiť správnosť generovaného kódu automatickou kontrolou jeho syntaxe;
+C) Zefektívniť generovanie kódu minimalizovaním potreby ľudských zásahov;
+D) Nahradiť manuálne code review automatickým schvaľovaním zmien;",A,12. AI-asistovaný vývoj software — 12. 11. 2026
+,Prečo je pre začínajúceho programátora riskantné spoliehať sa pri písaní kódu od začiatku na AI?,"A) Bez vlastnej praxe nedokáže posúdiť, či je kód vygenerovaný AI správny;
+B) AI generuje pre začínajúcich programátorov kód nižšej kvality;
+C) Kód vygenerovaný AI nie je možné spustiť bez licencie;
+D) AI nástroje sú určené len pre seniorných vývojárov;",A,12. AI-asistovaný vývoj software — 12. 11. 2026
+24.11.2026 17:18:40,Aký je hlavný rozdiel medzi agentic a chat-based AI asistentmi?,"A) Schopnosť generovať komplexnejší zdrojový kód;
+B) Schopnosť poskytovať presnejšie odpovede na základe promptu;
+C) Schopnosť samostatne používať nástroje a vykonávať akcie;
+D) Schopnosť analyzovať a vysvetľovať existujúci kód;",C,12. AI-asistovaný vývoj software — 12. 11. 2026
+,Čo je slopsquatting?,"A) útok, pri ktorom útočník zaregistruje balík pod názvom, ktorý si AI model vymyslel (halucinoval), a čaká, kým ho vývojár alebo AI agent nainštaluje;
+B) útok, pri ktorom útočník zaregistruje balík s názvom podobným populárnemu balíku a čaká, kým sa vývojár pri inštalácii pomýli v názve;
+C) útok, pri ktorom útočník vloží do súboru alebo webovej stránky skrytý pokyn, ktorý AI agent pri čítaní vykoná;
+D) útok, pri ktorom útočník prevezme účet autora existujúceho populárneho balíka a vydá jeho novú verziu so škodlivým kódom;",A,12. AI-asistovaný vývoj software — 12. 11. 2026
+,Aký problém GraphQL servera rieši batching?,"A) automaticky vygeneruje GraphQL schému z databázy;
+B) šifruje GraphQL query počas prenosu medzi klientom a serverom;
+C) problém N+1 — zoskupí načítania z jedného requestu do jedného dávkového dotazu;
+D) zdieľa cache odpovedí medzi všetkými používateľmi naprieč requestami;",C,13. Typy API — 19. 11. 2026
+,"gRPC klient zavolá metódu s deadline 200 ms, ale server požiadavku spracúva 800 ms. Ktoré tvrdenie je pravdivé?","A) klient dostane DEADLINE_EXCEEDED, no operácia na serveri už mohla byť čiastočne alebo úplne vykonaná;
+B) klient dostane DEADLINE_EXCEEDED a server automaticky vráti späť (rollback) všetky vykonané zmeny;
+C) klient počká, kým server prácu dokončí, a dostane odpoveď so stavom OK;
+D) gRPC runtime automaticky zopakuje volanie s dvojnásobným deadline;",A,13. Typy API — 19. 11. 2026
+,Platobná brána doručí tú istú udalosť payment.succeeded (s rovnakým event ID) druhýkrát. Čo má správne implementovaný príjemca webhooku urobiť?,"A) overiť podpis, podľa event ID zistiť, že udalosť už bola spracovaná, a stav druhýkrát nemeniť;
+B) udalosť spracovať znova, pretože každé doručenie znamená novú platbu;
+C) preskočiť overenie podpisu, pretože event ID je už známe z prvého doručenia;
+D) spoľahnúť sa na to, že WebSocket klientom zmenu druhýkrát nepošle;",A,13. Typy API — 19. 11. 2026
+,Chceme aktualizovať používateľa s ID 42 a posielame jeho úplné údaje. Ktorá požiadavka zodpovedá bežnému návrhu REST API?,"A) PUT /users/42;
+B) PUT /users/update-user/42;
+C) GET /users/42;
+D) POST /users;",A,13. Typy API — 19. 11. 2026
+,Aká je hlavná úloha triggera v Azure Functions?,"A) Spustiť funkciu na základe určitej udalosti;
+B) Uchovávať výsledky funkcie v databáze;
+C) Určovať programovací jazyk celej aplikácie;
+D) Zabezpečovať výhradne komunikáciu medzi databázami;",A,"14. Serverless Architecture, FaaS — 19. 11. 2026"
+,Aký je hlavný rozdiel medzi cold startom a warm startom pri serverless funkciách?,"A) Cold start nastáva pri každej HTTP požiadavke, zatiaľ čo warm start nastáva iba pri prvom vykonaní funkcie;
+B) Cold start vyžaduje inicializáciu nového vykonávacieho prostredia, zatiaľ čo warm start využíva už pripravené prostredie;
+C) Cold start znamená nasadenie novej verzie funkcie, zatiaľ čo warm start znamená aktualizáciu jej existujúcej konfigurácie;
+D) Cold start nastáva iba pri automatickom škálovaní funkcie, zatiaľ čo warm start nastáva iba pri manuálnom spustení;",B,"14. Serverless Architecture, FaaS — 19. 11. 2026"
+,"Kam má serverless aplikácia uložiť výsledok, ktorý bude potrebovať aj po skončení výpočtu?","A) Do databázy alebo trvalého úložiska;
+B) Do lokálnej premennej spustenej funkcie;
+C) Do operačnej pamäte výpočtového prostredia;
+D) Do pravidla, ktoré určuje, kedy sa výpočet spustí;",A,"14. Serverless Architecture, FaaS — 19. 11. 2026"
+,Čo vyjadruje pojem concurrency v kontexte serverless architektúry a Function as a Service (FaaS)?,"A) Počet súčasne prebiehajúcich vykonávaní funkcií v prostredí FaaS;
+B) Maximálny počet funkcií, ktoré môže používateľ vytvoriť v rámci serverless platformy;
+C) Počet požiadaviek, ktoré platforma spracuje za jednu sekundu, bez ohľadu na ich trvanie;
+D) Počet CPU jadier fyzického servera, na ktorom sú funkcie spustené;",A,"14. Serverless Architecture, FaaS — 19. 11. 2026"
+,Čo je polyglot persistence?,"A) Technika, pri ktorej sa dáta ukladajú v jednej relačnej databáze a automaticky sa prekladajú do viacerých jazykov (slovenčina, angličtina, nemčina) pre medzinárodné aplikácie;
+B) Prístup, pri ktorom aplikácia používa viacero typov databázových technológií (napr. relačná, dokumentová, grafová, key-value);
+C) Spôsob replikácie jednej databázy na viacero serverov, aby sa zvýšila dostupnosť a odolnosť voči výpadkom;
+D) Programovacia technika, pri ktorej jeden ORM framework dokáže generovať SQL dotazy pre rôzne dialekty databáz (PostgreSQL, MySQL, SQLite);",B,15. Typy databázových systémov — 26. 11. 2026
+26.11.2026 11:44:17,"Prevod 100 € z účtu A na účet B začne, systém odpíše 100 € z účtu A, ale pred pripísaním na účet B spadne aplikácia. Po reštarte má účet A o 100 € menej a účet B nedostal nič. Ktorá vlastnosť ACID bola porušená?","A) Atomicity (Atomicita);
+B) Consistency (Konzistencia);
+C) Isolation (Izolácia);
+D) Durability (Trvácnosť);",A,15. Typy databázových systémov — 26. 11. 2026
+,"Distribuovaná databáza má dva uzly. Sieť medzi nimi sa preruší a používateľ chce čítať z uzla, ktorý nevie overiť, či má najnovšie dáta. Uzol radšej vráti chybu, aby nevrátil zastarané dáta. Ktorú z vlastností CAP teorému systém v tejto situácii obetoval?","A) dostupnosť (availability);
+B) konzistenciu (consistency);
+C) toleranciu voči rozdeleniu siete (partition tolerance);
+D) trvanlivosť (durability);",A,15. Typy databázových systémov — 26. 11. 2026
+,"Na čo sa najčastejšie používa key-value databáza, napríklad Redis?","A) Na vyhľadávanie produktov v e-shope podľa ceny, farby a značky;
+B) Na cache, prihlásenia používateľov a nákupné košíky;
+C) Na reporty, ktoré spájajú objednávky, zákazníkov a produkty;
+D) Na odporúčania typu „zákazníci, ktorí kúpili toto, kúpili aj…“;",B,15. Typy databázových systémov — 26. 11. 2026
+,Na čo slúži príkaz VACUUM v Delta Lake?,"A) Vytvára záložnú kópiu aktuálnej tabuľky;
+B) Odstraňuje staré a nepotrebné dátové súbory, ktoré už nie sú potrebné;
+C) Obnovuje tabuľku do jej predchádzajúcej verzie;
+D) Odstraňuje duplicitné záznamy z tabuľky;",B,16. Dátová architektúra — 26. 11. 2026
+,Akú úlohu majú dimenzie v star schema?,"A) Určujú, ako často sa načítavajú dáta;
+B) Uchovávajú jednotlivé namerané hodnoty, ktoré chceme sčítať;
+C) Poskytujú kontext na filtrovanie a zoskupovanie faktov, napríklad podľa typu udalosti;
+D) Určujú poradie, v akom SQL vykoná jednotlivé operácie;",C,16. Dátová architektúra — 26. 11. 2026
+10.12.2026 10:59:58,Ako sa v Data Mesh zabezpečuje dodržiavanie spoločných pravidiel pri správe dát jednotlivými doménovými tímami?,"A) Doménové tímy sa podieľajú na tvorbe spoločných pravidiel a dátová platforma pomáha zabezpečovať ich dodržiavanie;
+B) Každý doménový tím si určuje vlastné pravidlá bez potreby spolupráce s ostatnými tímami;
+C) Všetky pravidlá určuje výhradne centrálny dátový tím, ktorý zároveň musí schvaľovať každú zmenu dát;
+D) Spoločné pravidlá nie sú potrebné, pretože za kvalitu a bezpečnosť dát zodpovedajú jednotlivé doménové tímy;",A,16. Dátová architektúra — 26. 11. 2026
+,Prečo sa v Data Lake na analytické dotazy často používa formát Parquet namiesto CSV?,"A) Ukladá dáta po riadkoch, takže je súbor ľahko čitateľný v textovom editore;
+B) Podporuje ACID transakcie a príkazy UPDATE a DELETE nad jednotlivými riadkami;
+C) Ukladá dáta po stĺpcoch, takže dotaz prečíta len potrebné stĺpce, a dáta sa lepšie komprimujú;
+D) Neukladá dátové typy, takže doň možno zapísať akékoľvek hodnoty bez kontroly;",C,16. Dátová architektúra — 26. 11. 2026
+,Ktoré tvrdenie o Keycloaku je pravdivé?,"A) Je to open-source riešenie na správu identity a prístupu, ktoré si organizácia môže prevádzkovať sama (self-hosted);
+B) Je to výlučne cloudová služba (SaaS) spoločnosti Okta;
+C) Podporuje iba protokol SAML 2.0;
+D) Nevie vydávať tokeny vo formáte JWT;",A,"17. Autentifikácia - SSO, OAuth2, OIDC — 2. 12. 2026"
+,Ktoré tvrdenie o payloade JWT podpísaného algoritmom RS256 je pravdivé?,"A) Je iba zakódovaný v Base64URL, takže ho prečíta každý, kto má token;
+B) Je zašifrovaný verejným kľúčom identity providera;
+C) Dá sa prečítať iba so súkromným kľúčom identity providera;
+D) Je zahashovaný algoritmom SHA-256, preto sa nedá spätne prečítať;",A,"17. Autentifikácia - SSO, OAuth2, OIDC — 2. 12. 2026"
+,"Aký HTTP stavový kód má vrátiť API, ak je používateľ úspešne autentifikovaný, ale nemá oprávnenie na požadovanú operáciu?","A) 403 Forbidden;
+B) 401 Unauthorized;
+C) 400 Bad Request;
+D) 407 Proxy Authentication Required;",A,"17. Autentifikácia - SSO, OAuth2, OIDC — 2. 12. 2026"
+,Akú úlohu má code_verifier v Authorization Code Flow s PKCE?,"A) Klient ho pošle na token endpoint, aby autorizačný server overil, že kód vymieňa ten istý klient, ktorý začal autorizáciu;
+B) Šifruje access token pred odoslaním na resource server;
+C) Nahrádza access token pri volaní resource servera;
+D) Určuje, aké scopes používateľ odsúhlasil;",A,"17. Autentifikácia - SSO, OAuth2, OIDC — 2. 12. 2026"
+,"Koľko sekúnd server štandardne akceptuje jeden TOTP kód, ak toleruje okno ±1 časový krok (30 s)?","A) 30 sekúnd;
+B) 90 sekúnd;
+C) 60 sekúnd;
+D) 120 sekúnd;",B,"18. 2FA - OTP, Smart card, HW token, biometria — 2. 12. 2026"
+,Prihlasuješ sa na web cez passkey a overíš sa odtlačkom prsta. Čo z toho dostane server?,"A) Zašifrovaný vzor tvojho odtlačku;
+B) Hash tvojho odtlačku, ktorý porovná s uloženým hashom;
+C) Digitálny podpis vytvorený kľúčom uloženým lokálne, v bezpečnom prostredí telefónu;
+D) Skóre podobnosti, ktoré vypočítal telefón v bezpečnom prostredí;",C,"18. 2FA - OTP, Smart card, HW token, biometria — 2. 12. 2026"
+,"Čo umožní, aby sa používateľ s FIDO2 kľúčom prihlásil úplne bez hesla?","A) User Presence (prítomnosť používateľa), teda fyzická interakcia s kľúčom, typicky dotyk;
+B) Atestácia výrobcu, ktorá potvrdí pravosť kľúča;
+C) User Verification (overenie používateľa), teda kľúč lokálne overí PIN alebo odtlačok prsta;
+D) Náhodná výzva (challenge), ktorú pošle server;",C,"18. 2FA - OTP, Smart card, HW token, biometria — 2. 12. 2026"
+,Kde sa pri smart karte overuje zadaný PIN?,"A) priamo v čipe karty, PIN sa po sieti nikdy neposiela;
+B) na serveri, ktorý overuje prihlásenie;
+C) v čítačke kariet, ktorá PIN porovná s kópiou uloženou pri vydaní karty;
+D) v certifikačnej autorite (CA), ktorá vydala certifikát karty;",A,"18. 2FA - OTP, Smart card, HW token, biometria — 2. 12. 2026"
+,V akom formáte sa píše konfigurácia pipeline v GitHub Actions a GitLab CI?,"A) YAML;
+B) HTML;
+C) CSV;
+D) Excel;",A,"19. Infrastructure as Code, GitOps, CI/CD — 3. 12. 2026"
+,Čo je hlavnou výhodou IaC?,"A) Umožňuje spravovať infraštruktúru pomocou kódu;
+B) Odstraňuje potrebu používať servery;
+C) Nahrádza programovacie jazyky;
+D) Automaticky opravuje všetky chyby aplikácie;",A,"19. Infrastructure as Code, GitOps, CI/CD — 3. 12. 2026"
+,Ktorý nástroj je GitOps agent pre Kubernetes?,"A) Argo CD;
+B) Artefakt;
+C) PyCharm;
+D) Docker;",A,"19. Infrastructure as Code, GitOps, CI/CD — 3. 12. 2026"
+,Čo znamená CI v skratke CI/CD?,"A) Cloud Installation;
+B) Code Inspection;
+C) Central Infrastructure;
+D) Continuous Integration;",D,"19. Infrastructure as Code, GitOps, CI/CD — 3. 12. 2026"
+,Aká je hlavná úloha OpenTelemetry Collectora?,"A) Vytvára Trace ID a Span ID pre všetky aplikácie;
+B) Prijíma telemetrické dáta, spracúva ich a exportuje do backendov;
+C) Slúži výhradne na vizualizáciu traces a metrics;
+D) Nahrádza OpenTelemetry SDK v aplikáciách;",B,20. Sledovateľnosť (Observability) — 3. 12. 2026
+,Aký dopytovací jazyk používa monitorovací nástroj Prometheus?,"A) SQL;
+B) PromQL;
+C) GraphQL;
+D) NoSQL;",B,20. Sledovateľnosť (Observability) — 3. 12. 2026
+,Ktoré sú tri hlavné piliere Observability?,"A) Logs, Traces, Metrics;
+B) Logs, Alerts, Dashboards;
+C) Metrics, Events, Notifications;
+D) Traces, Monitoring, Profiling;",A,20. Sledovateľnosť (Observability) — 3. 12. 2026
+,Ktorú technológiu využívame na distribuované trasovanie,"A) Prometheus;
+B) Grafana;
+C) Sentry;
+D) Jaeger;",D,20. Sledovateľnosť (Observability) — 3. 12. 2026
+,Ako sa v Spring Boote najjednoduchšie zaregistruje vlastný servletový filter pre všetky URL?,"A) Trieda implementujúca Filter sa označí anotáciou @Component;
+B) Filter sa musí zapísať do súboru web.xml;
+C) Filter sa pridá do metódy main;
+D) Filter sa zaregistruje v application.properties;",A,"21. Spring Boot, Servlet API, Servlet Containers — 8. 12. 2026"
+11.12.2026 14:07:59,Koľko objektov ServletContext ma jedna webová aplikácia?,"A) jeden pre každý servlet;
+B) jeden pre každého používateľa;
+C) jeden pre každú požiadavku;
+D) jeden;",D,"21. Spring Boot, Servlet API, Servlet Containers — 8. 12. 2026"
+8.12.2026 13:53:57,Na čo slúži servlet filter?,"A) spracuje HTTP požiadavku pred servletom a odpoveď po ňom, napr. kvôli autentifikácii alebo logovaniu;
+B) kompiluje Java triedy webovej aplikácie;
+C) ukladá dáta aplikácie do databázy;
+D) generuje HTML stránky namiesto servletu;",A,"21. Spring Boot, Servlet API, Servlet Containers — 8. 12. 2026"
+,Ktorý objekt v Servlete slúži na čítanie vstupných parametrov poslaných z formulára?,"A) HttpServletRequest;
+B) HttpServletResponse;
+C) HttpSession;
+D) ServletConfig;",A,"21. Spring Boot, Servlet API, Servlet Containers — 8. 12. 2026"
+,Ako možno zabezpečiť vysokú dostupnosť riadiacej časti orchestračného systému?,"A) Zvýšením počtu kontajnerov aplikácie;
+B) Redundantným nasadením viacerých vhodne nakonfigurovaných riadiacich uzlov;
+C) Zvýšením výkonu jediného pracovného uzla;
+D) Použitím automatického horizontálneho škálovania aplikácie;",B,22. Orchestrácia kontajnerov — 8. 12. 2026
+,Ktorý z uvedených nástrojov podporuje aj spúšťanie aplikácií bez potreby ich kontajnerizácie ?,"A) Nomad;
+B) Kubernetes;
+C) Docker Swarm;
+D) Minikube;",A,22. Orchestrácia kontajnerov — 8. 12. 2026
+,Čo znamená požadovaný stav (Desired State) aplikácie v orchestrácii kontajnerov?,"A) Opis toho, ako má byť aplikácia nasadená a koľko inštancií má bežať;
+B) Záznam o tom, ktoré inštancie práve bežia;
+C) História všetkých zmien aplikácie;
+D) Súhrn aktuálneho využitia CPU a pamäte;",A,22. Orchestrácia kontajnerov — 8. 12. 2026
+,Ako orchestrácia kontajnerov zabezpečuje dostupnosť aplikácie v prípade zlyhania niektorého z kontajnerov?,"A) Automaticky vypne všetky ostatné kontajnery;
+B) Automaticky reštartuje alebo nahradí nefunkčný kontajner;
+C) Automaticky zvýši kapacitu operačnej pamäte servera;
+D) Čaká na manuálny zásah administrátora;",B,22. Orchestrácia kontajnerov — 8. 12. 2026
+,Aký účel spĺňa návrhový vzor Bulkhead fault tolerant architektúry?,"A) Separácia prvkov aplikácie tak, aby keď jeden zlyhá, ostatné budú fungovať naďalej;
+B) Zabránenie akéhokoľvek pripojenia na daného poskytovateľa;
+C) Uloženie často dopytovaných dát do pamäte s rýchlejšou odozvou;
+D) Umožnenie komunikácie medzi dvoma nekompatibilnými rozhraniami;",A,23. Fault-Tolerant architektúra — 9. 12. 2026
+10.12.2026 8:35:11,Čo je circuit breaker v kontexte fault-tolerant architektúry?,"A) Vzor, ktorý po opakovaných zlyhaniach dočasne zablokuje volania chybnej služby;
+B) Vzor, ktorý zlyhanú požiadavku automaticky opakuje, kým neuspeje;
+C) Nástroj, ktorý rozdeľuje požiadavky medzi viacero serverov;
+D) Vzor, ktorý obmedzuje počet požiadaviek za časový úsek;",A,23. Fault-Tolerant architektúra — 9. 12. 2026
+,"Ako Spark obnoví partíciu, ktorá sa stratila pri páde executora?","A) Načíta ju z jednej z troch kópií, ktoré si drží na iných strojoch;
+B) Znova ju prepočíta podľa lineage, teda záznamu, ako vznikla;
+C) Reštartuje celý job od začiatku;
+D) Obnoví ju z poslednej zálohy v databáze;",B,23. Fault-Tolerant architektúra — 9. 12. 2026
+,"Ktorá z nasledujúcich úloh patrí v SaaS architektúre do control plane (riadiacej roviny), a nie do application plane?","A) Onboarding nových tenantov a správa ich predplatného;
+B) Spracovanie biznis požiadaviek používateľov tenanta, napríklad vytvorenie objednávky;
+C) Ukladanie biznis dát tenantov do aplikačnej databázy;
+D) Zobrazovanie funkcií aplikácie koncovým používateľom tenanta;",A,"24. Multi-tenant, SaaS architekturálne vzory — 9. 12. 2026"
+,"Ako sa nazýva vzor izolácie tenantov, pri ktorom všetci tenanti zdieľajú tú istú inštanciu aplikácie aj tú istú databázu a ich dáta sa rozlišujú identifikátorom tenanta (napr. stĺpcom tenant_id)?","A) Pool;
+B) Silo;
+C) Bridge;
+D) Single-tenant;",A,"24. Multi-tenant, SaaS architekturálne vzory — 9. 12. 2026"
+,"Ktoré opatrenie priamo zmierňuje problém hlučného suseda (noisy neighbor), keď jeden tenant vyťažuje zdieľané zdroje na úkor ostatných?","A) Rate limiting, teda limit počtu požiadaviek pre každého tenanta;
+B) Šifrovanie dát pri uložení (encryption at rest);
+C) Wildcard DNS záznam a certifikát pre subdomény tenantov;
+D) Audit logy, v ktorých každý záznam obsahuje tenant_id;",A,"24. Multi-tenant, SaaS architekturálne vzory — 9. 12. 2026"
