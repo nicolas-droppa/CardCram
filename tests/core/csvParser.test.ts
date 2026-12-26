@@ -30,6 +30,7 @@ describe('parseAnswers', () => {
     it.each([
         ['semicolon inside an answer', 'A) jedna; dva;\nB) tri;', ['jedna; dva', 'tri']],
         ['answers on one line', 'A) Áno; B) Nie;', ['Áno', 'Nie']],
+        ['five answers', 'A) prvá;\nB) druhá;\nC) tretia;\nD) štvrtá;\nE) piata;', ['prvá', 'druhá', 'tretia', 'štvrtá', 'piata']],
         ['period before the semicolon', 'A) Ľavá rekurzia.;\nB) Pravá.;', ['Ľavá rekurzia.', 'Pravá.']],
         ['windows line endings', 'A) x;\r\nB) y;', ['x', 'y']],
         ['code with a trailing dot', 'A) COPY . .;\nB) CMD ["app"];', ['COPY . .', 'CMD ["app"]']],
