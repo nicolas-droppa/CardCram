@@ -85,6 +85,11 @@ describe('parseQuestionsCsv', () => {
         expect(parseQuestionsCsv(text).questions[0]).toMatchObject({ correct: 'B', topic: null });
     });
 
+    it('accepts the Možnosti answer header', () => {
+        const text = 'Časová pečiatka,Otázka,Možnosti,Správna odpoveď,Téma\n"","Q?","A) x;\nB) y;",B,"Téma"';
+        expect(parseQuestionsCsv(text).questions[0]).toMatchObject({ text: 'Q?', correct: 'B' });
+    });
+
     it.each(['c', 'C)', ' C. '])('accepts "%s" as the correct answer', (correct) => {
         expect(parseQuestionsCsv(csv(row('Q?', ANSWERS, correct))).questions[0].correct).toBe('C');
     });

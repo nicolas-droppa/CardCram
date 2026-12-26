@@ -5,7 +5,7 @@ export type CsvColumn = 'question' | 'answers' | 'correct' | 'topic';
  */
 export const CSV_COLUMNS: Record<CsvColumn, string[]> = {
     question: ['otázka', 'question'],
-    answers: ['odpovede', 'answers'],
+    answers: ['odpovede', 'možnosti', 'answers'],
     correct: ['správna odpoveď', 'correct answer', 'correct'],
     topic: ['téma', 'topic'],
 };
